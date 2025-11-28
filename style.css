@@ -1,0 +1,121 @@
+:root {
+    --bg-color: #1a1a2e;
+    --board-bg: #16213e;
+    --cell-bg: #0f3460;
+    --text-color: #e94560;
+    --accent-color: #4ecca3;
+    --grid-gap: 15px;
+    --cell-size: 100px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 3rem;
+    color: var(--accent-color);
+    text-shadow: 0 0 10px rgba(78, 204, 163, 0.5);
+    margin-bottom: 0.5rem;
+}
+
+.status {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 1rem;
+    min-height: 2rem;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: var(--grid-gap);
+    background-color: var(--board-bg);
+    padding: var(--grid-gap);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.cell {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    background-color: var(--cell-bg);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.cell:hover {
+    background-color: #1a1a2e;
+    transform: scale(0.98);
+}
+
+.cell.x {
+    color: var(--text-color);
+    text-shadow: 0 0 15px rgba(233, 69, 96, 0.5);
+}
+
+.cell.o {
+    color: var(--accent-color);
+    text-shadow: 0 0 15px rgba(78, 204, 163, 0.5);
+}
+
+.restart-btn {
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    background-color: var(--text-color);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+}
+
+.restart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(233, 69, 96, 0.6);
+}
+
+.restart-btn:active {
+    transform: translateY(1px);
+}
+
+@media (max-width: 400px) {
+    :root {
+        --cell-size: 80px;
+        --grid-gap: 10px;
+    }
+    
+    h1 {
+        font-size: 2.5rem;
+    }
+}
